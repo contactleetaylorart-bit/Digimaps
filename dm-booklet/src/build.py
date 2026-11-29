@@ -158,7 +158,7 @@ for n, (q, a) in enumerate(C.DUNGEON_QUESTIONS, 1):
     dq.append(f'<div class="q"><div class="num">{n}</div><div><div class="qt">{q}</div>{a}</div></div>')
 grave = [h2("d100 Graveyard Discoveries", "sec:grave", "Graveyard discoveries; Discoveries, graveyard", C.CREDIT_EA),
          '<p class="muted kwn"><i>Some are forgotten. Others are waiting to be found.</i></p>'] + d100("grave", "Discovery", C.GRAVEYARD, titled=False)
-dungeon_blocks = dq + S2.temptations(h2) + ['<div class="pagebreak"></div>'] + grave
+dungeon_blocks = dq + S2.temptations(h2) + grave
 
 # ------------------------------------------------------------------ Camp
 camp_blocks = [h2("d100 Long-Rest Nightmares", "sec:night", "Nightmares; Long rest, nightmares", C.CREDIT_EA),
