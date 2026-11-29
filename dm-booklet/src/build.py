@@ -5,6 +5,7 @@ import sections2 as S2
 import sections3 as S3
 import sections4 as S4
 import house_rules as HR
+import sections5 as S5
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -74,9 +75,9 @@ toc_lines = []
 SECTIONS = {
  "table":   [("House Rules & Table Guidelines", "sec:house")],
  "names":   [("Building a Name", "sec:howto"), ("Dwarven Names", "sec:Dwarven"), ("Elven Names", "sec:Elven"),
-             ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic")],
+             ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic"), ("What Folk Say About Adventurers", "sec:rumours")],
  "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis"), ("The Safe House Builder", "sec:safe")],
- "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Underground Environmental Effects", "sec:under"), ("Build a Hidden Cave", "sec:cave"), ("d100 Graveyard Discoveries", "sec:grave")],
+ "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Underground Environmental Effects", "sec:under"), ("Build a Hidden Cave", "sec:cave"), ("d100 Underdark Encounters", "sec:underdark"), ("d100 Graveyard Discoveries", "sec:grave")],
  "magic":   [("d100 Unlabelled Potions", "sec:potions"), ("d100 Dark Ritual Ingredients", "sec:ritual")],
  "camp":    [("d100 Long-Rest Nightmares", "sec:night")],
  "realm":   [("Make Players Care About Your World", "sec:world"), ("What Makes a Government?", "sec:gov"), ("Six Kinds of Rule", "sec:govtypes")],
@@ -125,7 +126,7 @@ names_blocks = [
 <p><b>3. Smooth it out.</b> Drop or double a letter, or add an apostrophe or hyphen until it sounds right said aloud.</p>
 <p><b>4. Family name?</b> Roll d12 on each Family column and join them. Mix two cultures' tables for characters of mixed heritage.</p>
 </div></div></div>''',
-] + [race_block(n, d) for n, d in C.NAMES.items()]
+] + [race_block(n, d) for n, d in C.NAMES.items()] + ['<div class="pagebreak"></div>'] + S5.rumours(h2)
 # keep two cultures per page
 names_blocks.insert(3, '<div class="pagebreak"></div>')
 
@@ -139,7 +140,7 @@ for n, (q, a) in enumerate(C.DUNGEON_QUESTIONS, 1):
     dq.append(f'<div class="q"><div class="num">{n}</div><div><div class="qt">{q}</div>{a}</div></div>')
 grave = [h2("d100 Graveyard Discoveries", "sec:grave", "Graveyard discoveries; Discoveries, graveyard", C.CREDIT_EA),
          '<p class="muted kwn"><i>Some are forgotten. Others are waiting to be found.</i></p>'] + d100("grave", "Discovery", C.GRAVEYARD, titled=False)
-dungeon_blocks = dq + S2.temptations(h2) + S4.underground(h2) + S4.hidden_cave(h2) + grave
+dungeon_blocks = dq + S2.temptations(h2) + S4.underground(h2) + S4.hidden_cave(h2) + S5.underdark(h2) + grave
 
 # ------------------------------------------------------------------ Camp
 camp_blocks = [h2("d100 Long-Rest Nightmares", "sec:night", "Nightmares; Long rest, nightmares", C.CREDIT_EA),
@@ -152,7 +153,7 @@ index_page = raw('''<h1 data-anchor="ch:index">Index</h1><div class="bar" style=
 <div style="columns:3;column-gap:6mm;column-fill:auto;height:232mm" id="index-list"></div>''', "", "Index & Credits")
 credits_page = raw('''<h1>Credits</h1><div class="bar" style="height:3pt;background:var(--gold2);margin:5pt 0 5mm;border-radius:2pt"></div>
 <div class="box" style="margin-top:4mm"><h3>Sources</h3>
-<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder</b> are adapted and condensed
+<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder, Underdark Encounters and What Folk Say About Adventurers</b> are adapted and condensed
 from posts by <b>@dnd_elementalawakening</b> on Instagram. Follow them for the full originals and much more.<br>
 <b>Name syllable tables</b> are original to this almanac; the <b>house rules</b> are the DM&rsquo;s own.<br>
 Rules references follow the 2024 <i>Player's Handbook</i>. Set in Alegreya &amp; Alegreya Sans (SIL Open Font License).<br>

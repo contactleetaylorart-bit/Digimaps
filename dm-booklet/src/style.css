@@ -127,3 +127,6 @@ tbody tr:nth-child(odd) td{ background:var(--stripe); }
 table.d4{ margin:2pt 0 6pt; } table.d4 td:first-child, table.d4 th:first-child{ width:9mm; text-align:center; color:var(--red); font-weight:700; }
 
 .crisis td{ font-size:10pt; } .crisis td:first-child{ white-space:nowrap; }
+
+.rumour{ margin:0 0 7pt; } .rumour .qt{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:12pt; margin-bottom:1pt; }
+.rumour .cls{ color:var(--gold2); }

@@ -207,8 +207,7 @@ def safe_house(h2):
                'on the floor, warm air from a wall, a shelf that\'s suspiciously clean. Players should find secrets by '
                'observation, not only a perfect Investigation roll.</i></p>']
             + _rows("sent", "Entrance", "d10", SAFE_ENTRANCE, per=1)
-            + ['<div class="box todo">Tables 3–7 (Caretaker, Original Purpose, Useful Feature, Escape Route, Complication) '
-               'to come: send slides 6–12 of the post.</div>'])
+            + __import__('sections5').safe_house_rest())
 
 
 def magic(h2):
