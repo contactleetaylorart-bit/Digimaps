@@ -59,20 +59,6 @@ CURIO = [
  "A pocket watch that ticks irregularly.", "A sealed envelope addressed simply “To You.”", "A small brass bell with no clapper.",
  "A candle that burns with a cold blue flame.", "A key that grows warm near locked containers.", "A locket that hums softly when opened.",
  "A glove that slowly turns transparent while worn.", "A quill that writes in faintly glowing ink.",
- # 51-00: original continuation
- "A snuffbox that is always one pinch from empty.", "A teaspoon that stirs on its own when left in a cup.",
- "A doll whose eyes are shut whenever you look back at it.", "A thimble that makes the wearer's sewing perfectly straight.",
- "A wax seal bearing the crest of a family that died out.",
- "A soldier's journal; the last entry gives directions to a buried chest.", "A torn half of a wedding portrait; the other half is out there.",
- "A ship's bell salvaged from a vessel reported lost last week.", "A knight's gauntlet still gripping a broken sword hilt.",
- "A deed to a manor house that the shopkeeper swears is haunted.", "A bloodstained letter of pardon, unsigned.",
- "A child's drawing of the party, dated twenty years ago.", "A prayer book with one page razored neatly out.",
- "A chess piece carved from a dragon's tooth.", "A ledger of debts, one of them owed by a party member's family.",
- "A jar of left-handed screws.", "A painting of a bowl of fruit, slightly less ripe each day.",
- "A single very elegant boot. Wrong size for everyone.", "A stuffed owl wearing a tiny monocle.", "A bag of sand from a beach nobody can name.",
- "A cookbook in which every recipe is for soup.", "A wooden spoon with a strong opinion of itself. It does not speak; you can just tell.",
- "A box of buttons, each from a different coat.", "A mirror that only reflects the back of your head.",
- "A tin of mints that are, inexplicably, warm.",
 ]
 
 LOW_HP = [
@@ -144,13 +130,15 @@ def reputation(h2):
 
 
 def curio(h2):
+    from sections8 import CURIO_REAL_51
+    items = CURIO + CURIO_REAL_51
     tiers = ["01–20 · Mundane but Odd", "21–40 · Curious Trinkets", "41–60 · Magical or Possibly Cursed",
              "61–80 · Story Hooks &amp; Forgotten Relics", "81–00 · Utterly Useless or Bizarre"]
     return ([h2("d100 Curio &amp; Oddities Shop", "sec:curio", "Shops; Curio shop; Trinkets",
                 C.CREDIT_EA + " (01–50); 51–00 original to this almanac"),
              '<p class="muted kwn"><i>Not everything in a curio shop is magical. Some things are broken, some are forgotten, '
              'and some should not be here at all. It\'s probably harmless…</i></p>']
-            + _rows("curio", "On the dusty shelf", "d100", CURIO, tiers=tiers))
+            + _rows("curio", "On the dusty shelf", "d100", items, tiers=tiers))
 
 
 def low_hp(h2):

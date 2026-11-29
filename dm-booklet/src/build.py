@@ -8,6 +8,7 @@ import house_rules as HR
 import sections5 as S5
 import sections6 as S6
 import sections7 as S7
+import sections8 as S8
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -82,10 +83,10 @@ SECTIONS = {
  "table":   [("House Rules & Table Guidelines", "sec:house")],
  "names":   [("Building a Name", "sec:howto"), ("Dwarven Names", "sec:Dwarven"), ("Elven Names", "sec:Elven"),
              ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic"), ("What Folk Say About Adventurers", "sec:rumours")],
- "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis"), ("The Safe House Builder", "sec:safe"), ("City Generator: Conflict & Power", "sec:citygen"), ("Settlement Reputation", "sec:rep"), ("d100 Curio & Oddities Shop", "sec:curio")],
+ "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis"), ("The Safe House Builder", "sec:safe"), ("City Generator: Conflict & Power", "sec:citygen"), ("Settlement Reputation", "sec:rep"), ("d100 Curio & Oddities Shop", "sec:curio"), ("d20 Inns Worth Remembering", "sec:inns")],
  "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Underground Environmental Effects", "sec:under"), ("Build a Hidden Cave", "sec:cave"), ("d100 Underdark Encounters", "sec:underdark"), ("d100 Dungeon Smells", "sec:smells"), ("d100 Graveyard Discoveries", "sec:grave")],
- "magic":   [("Running Speak with Animals", "sec:animals"), ("d100 Wild Magic Surge", "sec:wild"), ("d100 Unlabelled Potions", "sec:potions"), ("d100 Dark Ritual Ingredients", "sec:ritual")],
- "camp":    [("d100 Long-Rest Nightmares", "sec:night")],
+ "magic":   [("Running Speak with Animals", "sec:animals"), ("d100 Wild Magic Surge", "sec:wild"), ("d100 Unlabelled Potions", "sec:potions"), ("d100 Dark Ritual Ingredients", "sec:ritual"), ("d100 Cursed Trinkets", "sec:cursed")],
+ "camp":    [("The Long Rest Risk Check", "sec:restrisk"), ("d100 Long-Rest Nightmares", "sec:night")],
  "travel":  [("Terrain Cheat Sheet", "sec:terrain"), ("Looks Like the Villain… but Isn't", "sec:notbbeg"), ("d100 Travellers on Low HP", "sec:lowhp")],
  "realm":   [("Make Players Care About Your World", "sec:world"), ("What Makes a Government?", "sec:gov"), ("Six Kinds of Rule", "sec:govtypes")],
  "villain": [("Ten Questions to Build a Villain", "sec:vq"), ("Deals with the Devil", "sec:devil")],
@@ -135,7 +136,7 @@ names_blocks = [
 names_blocks.insert(3, '<div class="pagebreak"></div>')
 
 # ------------------------------------------------------------------ City
-city_blocks = [h2("d100 Random City Encounters", "sec:city", "City encounters; Encounters, city", C.CREDIT_EA)] + d100("city", "Encounter", C.CITY_ENCOUNTERS) + S3.crisis(h2) + S4.safe_house(h2) + S7.city_gen(h2) + S7.reputation(h2) + S7.curio(h2)
+city_blocks = [h2("d100 Random City Encounters", "sec:city", "City encounters; Encounters, city", C.CREDIT_EA)] + d100("city", "Encounter", C.CITY_ENCOUNTERS) + S3.crisis(h2) + S4.safe_house(h2) + S7.city_gen(h2) + S7.reputation(h2) + S7.curio(h2) + S8.inns(h2)
 
 # ------------------------------------------------------------------ Dungeons
 dq = [h2("Ten Questions to Build a Dungeon", "sec:dq", "Dungeon design", C.CREDIT_EA),
@@ -147,7 +148,7 @@ grave = [h2("d100 Graveyard Discoveries", "sec:grave", "Graveyard discoveries; D
 dungeon_blocks = dq + S2.temptations(h2) + S4.underground(h2) + S4.hidden_cave(h2) + S5.underdark(h2) + S6.smells(h2) + grave
 
 # ------------------------------------------------------------------ Camp
-camp_blocks = [h2("d100 Long-Rest Nightmares", "sec:night", "Nightmares; Long rest, nightmares", C.CREDIT_EA),
+camp_blocks = S8.rest_check(h2) + ['<div class="pagebreak"></div>', h2("d100 Long-Rest Nightmares", "sec:night", "Nightmares; Long rest, nightmares", C.CREDIT_EA),
  '''<div class="box kwn"><h3>Running a Nightmare</h3>Roll in secret and pass the player a note, or describe it quietly.
 Then ask: <i>how does your character wake?</i> Nightmares are flavour, not a penalty, unless you choose otherwise.
 Several entries touch on death, loss and body horror, so check your table's lines &amp; veils first.</div>'''] + d100("night", "Nightmare", C.NIGHTMARES)
@@ -157,7 +158,7 @@ index_page = raw('''<h1 data-anchor="ch:index">Index</h1><div class="bar" style=
 <div style="columns:3;column-gap:6mm;column-fill:auto;height:232mm" id="index-list"></div>''', "", "Index & Credits")
 credits_page = raw('''<h1>Credits</h1><div class="bar" style="height:3pt;background:var(--gold2);margin:5pt 0 5mm;border-radius:2pt"></div>
 <div class="box" style="margin-top:4mm"><h3>Sources</h3>
-<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder, Underdark Encounters, What Folk Say About Adventurers, Running Speak with Animals, the Terrain Cheat Sheet, Looks Like the Villain… but Isn&rsquo;t, Dungeon Smells, the City Generator, Settlement Reputation, Travellers on Low HP and Curio &amp; Oddities Shop (01–50)</b> are adapted and condensed
+<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder, Underdark Encounters, What Folk Say About Adventurers, Running Speak with Animals, the Terrain Cheat Sheet, Looks Like the Villain… but Isn&rsquo;t, Dungeon Smells, the City Generator, Settlement Reputation, Travellers on Low HP, Curio &amp; Oddities Shop, Cursed Trinkets, Inns Worth Remembering and the Long Rest Risk Check</b> are adapted and condensed
 from posts by <b>@dnd_elementalawakening</b> on Instagram. Follow them for the full originals and much more.<br>
 <b>Name syllable tables</b> are original to this almanac; the <b>house rules</b> are the DM&rsquo;s own. The <b>d100 Wild Magic Surge</b> table is condensed from an expanded version by <b>u/assiusgodofbooty</b> on r/UnearthedArcana, built on the official table.<br>
 Rules references follow the 2024 <i>Player's Handbook</i>. Set in Alegreya &amp; Alegreya Sans (SIL Open Font License).<br>
@@ -173,7 +174,7 @@ src = "".join([
   chapter("travel", "The road between adventures: how the land fights back, and who you meet on it.", S6.terrain(h2) + S6.travel_villains(h2) + S7.low_hp(h2)),
   chapter("realm", "Kingdoms, councils and thrones: who holds power, and who is quietly waiting to take it.", S3.world(h2) + S2.realm(h2)),
   chapter("villain", "Antagonists with teeth, and offers too good to refuse.", S3.villain_questions(h2) + S2.villains(h2)),
-  chapter("magic", "Talking beasts, surging magic, strange brews and terrible recipes.", S6.animals(h2) + S6.wild_magic(h2) + S4.magic(h2)),
+  chapter("magic", "Talking beasts, surging magic, strange brews and terrible recipes.", S6.animals(h2) + S6.wild_magic(h2) + S4.magic(h2) + S8.cursed(h2)),
   index_page, credits_page,
 ])
 
