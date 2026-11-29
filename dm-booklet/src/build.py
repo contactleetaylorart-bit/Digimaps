@@ -3,6 +3,8 @@ import pathlib, subprocess, json
 import content as C
 import sections2 as S2
 import sections3 as S3
+import sections4 as S4
+import house_rules as HR
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -12,10 +14,11 @@ CHAPTERS = [  # key, tab label, title, colour
  ("table",   "At the Table",   "At the Table",          "#7a200d"),
  ("names",   "Names",          "Names & Faces",         "#1f5c5c"),
  ("city",    "City & Town",    "City & Town",           "#4a6223"),
- ("dungeon", "Dungeons",       "Dungeons & Graveyards", "#5a2d6b"),
+ ("dungeon", "Dungeons",       "Dungeons & the Deep",   "#5a2d6b"),
  ("camp",    "Camp & Rest",    "Camp & Rest",           "#263a6b"),
  ("realm",   "Realms & Rule",  "Realms & Rule",         "#8a5a14"),
  ("villain", "Villains",       "Villains & Bargains",   "#3a3a3a"),
+ ("magic",   "Magic",          "Magic & Mysteries",     "#6b1f3a"),
 ]
 CH = {k: (i, tab, title, col) for i, (k, tab, title, col) in enumerate(CHAPTERS)}
 
@@ -72,8 +75,9 @@ SECTIONS = {
  "table":   [("House Rules & Table Guidelines", "sec:house")],
  "names":   [("Building a Name", "sec:howto"), ("Dwarven Names", "sec:Dwarven"), ("Elven Names", "sec:Elven"),
              ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic")],
- "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis")],
- "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Graveyard Discoveries", "sec:grave")],
+ "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis"), ("The Safe House Builder", "sec:safe")],
+ "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Underground Environmental Effects", "sec:under"), ("Build a Hidden Cave", "sec:cave"), ("d100 Graveyard Discoveries", "sec:grave")],
+ "magic":   [("d100 Unlabelled Potions", "sec:potions"), ("d100 Dark Ritual Ingredients", "sec:ritual")],
  "camp":    [("d100 Long-Rest Nightmares", "sec:night")],
  "realm":   [("Make Players Care About Your World", "sec:world"), ("What Makes a Government?", "sec:gov"), ("Six Kinds of Rule", "sec:govtypes")],
  "villain": [("Ten Questions to Build a Villain", "sec:vq"), ("Deals with the Devil", "sec:devil")],
@@ -97,31 +101,7 @@ def rule(head, text, raw_note=None, index=None):
     rn = f' <span class="raw">({raw_note})</span>' if raw_note else ''
     return f'<div class="rule"{idx}><span class="rh">{head}.</span> {text}{rn}</div>'
 
-table_blocks = [
- h2("House Rules &amp; Table Guidelines", "sec:house", "House rules"),
- '<p class="muted"><i>Read aloud at session zero, or pass it round the table. Rules marked with the 2024 baseline show what the book says, so players know where we differ.</i></p>',
- '<h3 class="kwn">The Table</h3>',
- rule("Safety first", "We use <b>lines &amp; veils</b> and an <b>X-card</b>. Anyone can tap the card or say “pause” at any time, no explanation needed, and we move on.", index="Safety tools; X-card; Lines & veils"),
- rule("Spotlight", "Everyone gets their moment. If you've had a big scene, help set up someone else's."),
- rule("Phones", "Face-down unless you're using them for your character sheet, dice or rules."),
- rule("Rulings", "The DM makes a call to keep the game moving. If you disagree, we look it up together <b>after</b> the session, and the right answer applies from then on.", index="Rulings & disputes"),
- rule("Time", "We start on time. If you miss a session, your character fades into the background and catches up off-screen. They earn the same XP and treasure.", index="Absences"),
- '<h3 class="kwn">Dice</h3>',
- rule("Roll in the open", "Roll in the tray where the table can see. A die that leaves the tray or lands tilted is rerolled.", index="Dice etiquette"),
- rule("Critical hits", "On a natural 20 attack, <b>roll your damage dice as normal and add the maximum of those dice</b> on top, then modifiers.",
-      "2024 baseline: roll the damage dice twice", "Critical hits; Natural 20s"),
- rule("Natural 1 on an attack", "Always a miss. The DM may add a harmless, flavourful mishap, but you never hit an ally or drop your weapon.",
-      "2024 baseline: automatic miss", "Natural 1s; Fumbles"),
- rule("Natural 20 or 1 on a check or save", "Just a very good or very bad roll. Impossible stays impossible. A natural 20 always earns some extra flourish.",
-      "2024 baseline: no automatic success or failure", "Natural 20s; Natural 1s"),
- rule("Death saves", "Rolled in the open. The tension is shared.", index="Death saves"),
- '<h3 class="kwn">Play</h3>',
- rule("Potions", "Drinking or feeding someone a potion is a <b>Bonus Action</b>.", "2024 baseline for Potions of Healing", "Potions"),
- rule("Heroic Inspiration", "Awarded for great roleplay, clever ideas and making the table laugh. You can give yours to another player.", index="Heroic Inspiration"),
- rule("Character creation", "2024 Player's Handbook. Ability scores by <b>standard array</b> or <b>point buy</b>. Run any other book's options past the DM first.", index="Character creation"),
- rule("Encumbrance", "We don't track weight unless you're hauling something absurd.", index="Encumbrance"),
- '<div class="box promise"><h3>Our Table Promise</h3>Be kind, be curious, and make your companions look good.<br>The story belongs to all of us.</div>',
-]
+table_blocks = HR.blocks(h2)
 
 # ------------------------------------------------------------------ Names
 def race_block(name, d):
@@ -150,7 +130,7 @@ names_blocks = [
 names_blocks.insert(3, '<div class="pagebreak"></div>')
 
 # ------------------------------------------------------------------ City
-city_blocks = [h2("d100 Random City Encounters", "sec:city", "City encounters; Encounters, city", C.CREDIT_EA)] + d100("city", "Encounter", C.CITY_ENCOUNTERS) + S3.crisis(h2)
+city_blocks = [h2("d100 Random City Encounters", "sec:city", "City encounters; Encounters, city", C.CREDIT_EA)] + d100("city", "Encounter", C.CITY_ENCOUNTERS) + S3.crisis(h2) + S4.safe_house(h2)
 
 # ------------------------------------------------------------------ Dungeons
 dq = [h2("Ten Questions to Build a Dungeon", "sec:dq", "Dungeon design", C.CREDIT_EA),
@@ -159,7 +139,7 @@ for n, (q, a) in enumerate(C.DUNGEON_QUESTIONS, 1):
     dq.append(f'<div class="q"><div class="num">{n}</div><div><div class="qt">{q}</div>{a}</div></div>')
 grave = [h2("d100 Graveyard Discoveries", "sec:grave", "Graveyard discoveries; Discoveries, graveyard", C.CREDIT_EA),
          '<p class="muted kwn"><i>Some are forgotten. Others are waiting to be found.</i></p>'] + d100("grave", "Discovery", C.GRAVEYARD, titled=False)
-dungeon_blocks = dq + S2.temptations(h2) + grave
+dungeon_blocks = dq + S2.temptations(h2) + S4.underground(h2) + S4.hidden_cave(h2) + grave
 
 # ------------------------------------------------------------------ Camp
 camp_blocks = [h2("d100 Long-Rest Nightmares", "sec:night", "Nightmares; Long rest, nightmares", C.CREDIT_EA),
@@ -169,11 +149,12 @@ Several entries touch on death, loss and body horror, so check your table's line
 
 # ------------------------------------------------------------------ Index & credits
 index_page = raw('''<h1 data-anchor="ch:index">Index</h1><div class="bar" style="height:3pt;background:var(--gold2);margin:5pt 0 5mm;border-radius:2pt"></div>
-<div style="columns:2;column-gap:7mm" id="index-list"></div>
-<div class="box" style="margin-top:8mm"><h3>Credits</h3>
-<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn and Make Players Care About Your World</b> are adapted and condensed
+<div style="columns:3;column-gap:6mm;column-fill:auto;height:232mm" id="index-list"></div>''', "", "Index & Credits")
+credits_page = raw('''<h1>Credits</h1><div class="bar" style="height:3pt;background:var(--gold2);margin:5pt 0 5mm;border-radius:2pt"></div>
+<div class="box" style="margin-top:4mm"><h3>Sources</h3>
+<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder</b> are adapted and condensed
 from posts by <b>@dnd_elementalawakening</b> on Instagram. Follow them for the full originals and much more.<br>
-<b>Name syllable tables and house rules</b> are original to this almanac.<br>
+<b>Name syllable tables</b> are original to this almanac; the <b>house rules</b> are the DM&rsquo;s own.<br>
 Rules references follow the 2024 <i>Player's Handbook</i>. Set in Alegreya &amp; Alegreya Sans (SIL Open Font License).<br>
 <i>A free tool for fellow Dungeon Masters. Please don't sell it.</i></div>''', "", "Index & Credits")
 
@@ -182,11 +163,12 @@ src = "".join([
   chapter("table", "How we play: the agreements that keep the game fun, fair and moving.", table_blocks),
   chapter("names", "Roll a name in seconds. Syllables are grouped by culture, so every name sounds like it belongs to its people.", names_blocks, mode="one"),
   chapter("city", "Your party enters a city. Now what? Roll when the streets need to feel alive, or when the players are between leads.", city_blocks),
-  chapter("dungeon", "Design prompts for delves worth exploring, and strange things to find among the dead.", dungeon_blocks),
+  chapter("dungeon", "Design prompts for delves worth exploring, caves that fight back, and strange things to find among the dead.", dungeon_blocks),
   chapter("camp", "The party closes its eyes. Something is waiting for them.", camp_blocks),
   chapter("realm", "Kingdoms, councils and thrones: who holds power, and who is quietly waiting to take it.", S3.world(h2) + S2.realm(h2)),
   chapter("villain", "Antagonists with teeth, and offers too good to refuse.", S3.villain_questions(h2) + S2.villains(h2)),
-  index_page,
+  chapter("magic", "Strange brews and terrible recipes.", S4.magic(h2)),
+  index_page, credits_page,
 ])
 
 CORNER = ('<svg class="corner {c}" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/>'

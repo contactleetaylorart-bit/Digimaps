@@ -12,7 +12,7 @@
     if (ch.dataset.pageClass) p.classList.add(...ch.dataset.pageClass.split(' '));
     if (ch.dataset.tabColor){
       const t = p.querySelector('.tab'); t.style.background = ch.dataset.tabColor;
-      t.style.top = (20 + (+ch.dataset.tabIndex) * 37) + 'mm';
+      t.style.top = (16 + (+ch.dataset.tabIndex) * 33) + 'mm';
       t.querySelector('span').textContent = ch.dataset.tab;
     } else p.querySelector('.tab').remove();
     p.querySelector('.foot .l').textContent = ch.dataset.title || '';

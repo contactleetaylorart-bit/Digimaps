@@ -26,7 +26,7 @@ body{ font-family:'Alegreya',serif; color:var(--ink); font-size:10.5pt; line-hei
 .corner{ position:absolute; width:13mm; height:13mm; }
 .corner.tl{ top:4mm; left:4mm; } .corner.tr{ top:4mm; right:4mm; transform:scaleX(-1); }
 .corner.bl{ bottom:4mm; left:4mm; transform:scaleY(-1);} .corner.br{ bottom:4mm; right:4mm; transform:scale(-1,-1);}
-.tab{ position:absolute; right:0; width:9mm; height:33mm; border-radius:2.5mm 0 0 2.5mm; color:#fbf3dc;
+.tab{ position:absolute; right:0; width:9mm; height:31mm; border-radius:2.5mm 0 0 2.5mm; color:#fbf3dc;
       display:flex; align-items:center; justify-content:center; box-shadow:-.6mm .4mm 1.2mm rgba(0,0,0,.3); }
 .tab span{ transform:rotate(90deg); white-space:nowrap; font-family:'Alegreya SC',serif; font-weight:700; font-size:10.5pt; letter-spacing:.4pt; }
 .body{ position:absolute; top:15mm; bottom:19mm; left:16mm; right:18mm; display:flex; flex-direction:column; }
@@ -118,7 +118,7 @@ tbody tr:nth-child(odd) td{ background:var(--stripe); }
 .toc .ln .dots, .idx .dots{ flex:1; border-bottom:1pt dotted var(--gold2); transform:translateY(-3pt); }
 .toc .ch .dots{ flex:1; border-bottom:1pt dotted var(--gold2); transform:translateY(-4pt); }
 .toc .pg, .idx .pg{ font-family:'Alegreya Sans',sans-serif; font-weight:700; color:var(--red); }
-.idx{ display:flex; align-items:baseline; gap:4pt; margin:0 0 2.5pt; }
+.idx{ display:flex; align-items:baseline; gap:4pt; margin:0 0 1.5pt; font-size:10.5pt; }
 .idx-letter{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:13pt; margin:5pt 0 1pt; border-bottom:1pt solid var(--gold); }
 
 .tier{ font-family:'Alegreya',serif; font-style:italic; font-weight:700; color:#fbf3dc; background:var(--red); padding:1.5pt 4pt; margin:4pt 0 1pt; font-size:10.5pt; }
