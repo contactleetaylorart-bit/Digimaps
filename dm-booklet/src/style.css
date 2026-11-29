@@ -125,3 +125,5 @@ tbody tr:nth-child(odd) td{ background:var(--stripe); }
 .tagline{ margin-top:-1pt; color:var(--muted); }
 .red{ color:var(--red); }
 table.d4{ margin:2pt 0 6pt; } table.d4 td:first-child, table.d4 th:first-child{ width:9mm; text-align:center; color:var(--red); font-weight:700; }
+
+.crisis td{ font-size:10pt; } .crisis td:first-child{ white-space:nowrap; }

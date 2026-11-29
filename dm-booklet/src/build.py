@@ -2,6 +2,7 @@
 import pathlib, subprocess, json
 import content as C
 import sections2 as S2
+import sections3 as S3
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -71,11 +72,11 @@ SECTIONS = {
  "table":   [("House Rules & Table Guidelines", "sec:house")],
  "names":   [("Building a Name", "sec:howto"), ("Dwarven Names", "sec:Dwarven"), ("Elven Names", "sec:Elven"),
              ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic")],
- "city":    [("d100 Random City Encounters", "sec:city")],
+ "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis")],
  "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Graveyard Discoveries", "sec:grave")],
  "camp":    [("d100 Long-Rest Nightmares", "sec:night")],
- "realm":   [("What Makes a Government?", "sec:gov"), ("Six Kinds of Rule", "sec:govtypes")],
- "villain": [("Deals with the Devil", "sec:devil")],
+ "realm":   [("Make Players Care About Your World", "sec:world"), ("What Makes a Government?", "sec:gov"), ("Six Kinds of Rule", "sec:govtypes")],
+ "villain": [("Ten Questions to Build a Villain", "sec:vq"), ("Deals with the Devil", "sec:devil")],
 }
 for k, tab, title, col in CHAPTERS:
     toc_lines.append(f'<div class="ch"><span class="sw" style="background:{col}"></span><span>{title.replace("&","&amp;")}</span>'
@@ -149,7 +150,7 @@ names_blocks = [
 names_blocks.insert(3, '<div class="pagebreak"></div>')
 
 # ------------------------------------------------------------------ City
-city_blocks = [h2("d100 Random City Encounters", "sec:city", "City encounters; Encounters, city", C.CREDIT_EA)] + d100("city", "Encounter", C.CITY_ENCOUNTERS)
+city_blocks = [h2("d100 Random City Encounters", "sec:city", "City encounters; Encounters, city", C.CREDIT_EA)] + d100("city", "Encounter", C.CITY_ENCOUNTERS) + S3.crisis(h2)
 
 # ------------------------------------------------------------------ Dungeons
 dq = [h2("Ten Questions to Build a Dungeon", "sec:dq", "Dungeon design", C.CREDIT_EA),
@@ -170,7 +171,7 @@ Several entries touch on death, loss and body horror, so check your table's line
 index_page = raw('''<h1 data-anchor="ch:index">Index</h1><div class="bar" style="height:3pt;background:var(--gold2);margin:5pt 0 5mm;border-radius:2pt"></div>
 <div style="columns:2;column-gap:7mm" id="index-list"></div>
 <div class="box" style="margin-top:8mm"><h3>Credits</h3>
-<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet and Deals with the Devil</b> are adapted and condensed
+<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn and Make Players Care About Your World</b> are adapted and condensed
 from posts by <b>@dnd_elementalawakening</b> on Instagram. Follow them for the full originals and much more.<br>
 <b>Name syllable tables and house rules</b> are original to this almanac.<br>
 Rules references follow the 2024 <i>Player's Handbook</i>. Set in Alegreya &amp; Alegreya Sans (SIL Open Font License).<br>
@@ -183,8 +184,8 @@ src = "".join([
   chapter("city", "Your party enters a city. Now what? Roll when the streets need to feel alive, or when the players are between leads.", city_blocks),
   chapter("dungeon", "Design prompts for delves worth exploring, and strange things to find among the dead.", dungeon_blocks),
   chapter("camp", "The party closes its eyes. Something is waiting for them.", camp_blocks),
-  chapter("realm", "Kingdoms, councils and thrones: who holds power, and who is quietly waiting to take it.", S2.realm(h2)),
-  chapter("villain", "Antagonists with teeth, and offers too good to refuse.", S2.villains(h2)),
+  chapter("realm", "Kingdoms, councils and thrones: who holds power, and who is quietly waiting to take it.", S3.world(h2) + S2.realm(h2)),
+  chapter("villain", "Antagonists with teeth, and offers too good to refuse.", S3.villain_questions(h2) + S2.villains(h2)),
   index_page,
 ])
 
