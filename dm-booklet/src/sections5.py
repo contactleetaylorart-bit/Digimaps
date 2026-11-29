@@ -110,4 +110,7 @@ def rumours(h2):
            'villager reacts to a party member\'s class. Every hero is a rumour somewhere.</i></p>']
     for cls, quote, body in RUMOURS:
         out.append(f'<div class="rumour" data-index="Rumours, {cls.lower()}"><div class="qt"><span class="cls">{cls}.</span> {quote}</div>{body}</div>')
+    import sections6
+    out += sections6.extra_rumours()
+    out.sort(key=lambda b: b[b.find('cls">')+5:] if 'cls">' in b else '')
     return out

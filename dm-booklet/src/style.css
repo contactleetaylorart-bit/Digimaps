@@ -26,9 +26,9 @@ body{ font-family:'Alegreya',serif; color:var(--ink); font-size:10.5pt; line-hei
 .corner{ position:absolute; width:13mm; height:13mm; }
 .corner.tl{ top:4mm; left:4mm; } .corner.tr{ top:4mm; right:4mm; transform:scaleX(-1); }
 .corner.bl{ bottom:4mm; left:4mm; transform:scaleY(-1);} .corner.br{ bottom:4mm; right:4mm; transform:scale(-1,-1);}
-.tab{ position:absolute; right:0; width:9mm; height:31mm; border-radius:2.5mm 0 0 2.5mm; color:#fbf3dc;
+.tab{ position:absolute; right:0; width:9mm; height:26mm; border-radius:2.5mm 0 0 2.5mm; color:#fbf3dc;
       display:flex; align-items:center; justify-content:center; box-shadow:-.6mm .4mm 1.2mm rgba(0,0,0,.3); }
-.tab span{ transform:rotate(90deg); white-space:nowrap; font-family:'Alegreya SC',serif; font-weight:700; font-size:10.5pt; letter-spacing:.4pt; }
+.tab span{ transform:rotate(90deg); white-space:nowrap; font-family:'Alegreya SC',serif; font-weight:700; font-size:10pt; letter-spacing:.4pt; }
 .body{ position:absolute; top:15mm; bottom:19mm; left:16mm; right:18mm; display:flex; flex-direction:column; }
 .cols{ flex:1 1 0; min-height:0; display:flex; gap:7mm; }
 .col{ flex:1 1 0; min-width:0; overflow:hidden; }
@@ -130,3 +130,5 @@ table.d4{ margin:2pt 0 6pt; } table.d4 td:first-child, table.d4 th:first-child{ 
 
 .rumour{ margin:0 0 7pt; } .rumour .qt{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:12pt; margin-bottom:1pt; }
 .rumour .cls{ color:var(--gold2); }
+.toc{ font-size:11pt; } .toc .ch{ margin:5pt 0 1pt; font-size:13.5pt; } .toc .ln{ margin:1pt 0 1pt 15pt; }
+.rumour{ margin:0 0 4.5pt; font-size:10.2pt; line-height:1.15; } .rumour .qt{ font-size:11.5pt; }

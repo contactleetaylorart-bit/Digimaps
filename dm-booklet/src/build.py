@@ -6,6 +6,7 @@ import sections3 as S3
 import sections4 as S4
 import house_rules as HR
 import sections5 as S5
+import sections6 as S6
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
@@ -17,6 +18,7 @@ CHAPTERS = [  # key, tab label, title, colour
  ("city",    "City & Town",    "City & Town",           "#4a6223"),
  ("dungeon", "Dungeons",       "Dungeons & the Deep",   "#5a2d6b"),
  ("camp",    "Camp & Rest",    "Camp & Rest",           "#263a6b"),
+ ("travel",  "Travel",         "Travel & Terrain",      "#2f6b4a"),
  ("realm",   "Realms & Rule",  "Realms & Rule",         "#8a5a14"),
  ("villain", "Villains",       "Villains & Bargains",   "#3a3a3a"),
  ("magic",   "Magic",          "Magic & Mysteries",     "#6b1f3a"),
@@ -77,9 +79,10 @@ SECTIONS = {
  "names":   [("Building a Name", "sec:howto"), ("Dwarven Names", "sec:Dwarven"), ("Elven Names", "sec:Elven"),
              ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic"), ("What Folk Say About Adventurers", "sec:rumours")],
  "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis"), ("The Safe House Builder", "sec:safe")],
- "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Underground Environmental Effects", "sec:under"), ("Build a Hidden Cave", "sec:cave"), ("d100 Underdark Encounters", "sec:underdark"), ("d100 Graveyard Discoveries", "sec:grave")],
- "magic":   [("d100 Unlabelled Potions", "sec:potions"), ("d100 Dark Ritual Ingredients", "sec:ritual")],
+ "dungeon": [("Ten Questions to Build a Dungeon", "sec:dq"), ("d100 Dungeon Temptations", "sec:tempt"), ("d100 Underground Environmental Effects", "sec:under"), ("Build a Hidden Cave", "sec:cave"), ("d100 Underdark Encounters", "sec:underdark"), ("d100 Dungeon Smells", "sec:smells"), ("d100 Graveyard Discoveries", "sec:grave")],
+ "magic":   [("Running Speak with Animals", "sec:animals"), ("d100 Wild Magic Surge", "sec:wild"), ("d100 Unlabelled Potions", "sec:potions"), ("d100 Dark Ritual Ingredients", "sec:ritual")],
  "camp":    [("d100 Long-Rest Nightmares", "sec:night")],
+ "travel":  [("Terrain Cheat Sheet", "sec:terrain"), ("Looks Like the Villain… but Isn't", "sec:notbbeg")],
  "realm":   [("Make Players Care About Your World", "sec:world"), ("What Makes a Government?", "sec:gov"), ("Six Kinds of Rule", "sec:govtypes")],
  "villain": [("Ten Questions to Build a Villain", "sec:vq"), ("Deals with the Devil", "sec:devil")],
 }
@@ -91,7 +94,7 @@ for k, tab, title, col in CHAPTERS:
 contents = raw(f'''<h1>Contents</h1><div class="bar" style="height:3pt;background:var(--red);margin:5pt 0 6mm;border-radius:2pt"></div>
 <div class="toc">{"".join(toc_lines)}
 <div class="ch"><span class="sw" style="background:var(--gold2)"></span><span>Index &amp; Credits</span><span class="dots"></span><span class="pg" data-ref="ch:index"></span></div></div>
-<div class="box" style="margin-top:10mm"><h3>Using this Almanac</h3>
+<div class="box" style="margin-top:5mm"><h3>Using this Almanac</h3>
 Each chapter has a coloured tab on the page edge so you can flip to it mid-session. Rolling tables give a result for every number:
 for a <b>d100</b> table, roll percentile dice; each entry covers two numbers. Treat every result as a prompt, not a script.
 Change it, combine two, or ignore it if the table is already having fun.</div>''', "", "Contents")
@@ -140,7 +143,7 @@ for n, (q, a) in enumerate(C.DUNGEON_QUESTIONS, 1):
     dq.append(f'<div class="q"><div class="num">{n}</div><div><div class="qt">{q}</div>{a}</div></div>')
 grave = [h2("d100 Graveyard Discoveries", "sec:grave", "Graveyard discoveries; Discoveries, graveyard", C.CREDIT_EA),
          '<p class="muted kwn"><i>Some are forgotten. Others are waiting to be found.</i></p>'] + d100("grave", "Discovery", C.GRAVEYARD, titled=False)
-dungeon_blocks = dq + S2.temptations(h2) + S4.underground(h2) + S4.hidden_cave(h2) + S5.underdark(h2) + grave
+dungeon_blocks = dq + S2.temptations(h2) + S4.underground(h2) + S4.hidden_cave(h2) + S5.underdark(h2) + S6.smells(h2) + grave
 
 # ------------------------------------------------------------------ Camp
 camp_blocks = [h2("d100 Long-Rest Nightmares", "sec:night", "Nightmares; Long rest, nightmares", C.CREDIT_EA),
@@ -153,9 +156,9 @@ index_page = raw('''<h1 data-anchor="ch:index">Index</h1><div class="bar" style=
 <div style="columns:3;column-gap:6mm;column-fill:auto;height:232mm" id="index-list"></div>''', "", "Index & Credits")
 credits_page = raw('''<h1>Credits</h1><div class="bar" style="height:3pt;background:var(--gold2);margin:5pt 0 5mm;border-radius:2pt"></div>
 <div class="box" style="margin-top:4mm"><h3>Sources</h3>
-<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder, Underdark Encounters and What Folk Say About Adventurers</b> are adapted and condensed
+<b>Random City Encounters, Dungeon Temptations, Graveyard Discoveries, Long-Rest Nightmares, the Ten Questions to Build a Dungeon, the Government Types cheat sheet, Deals with the Devil, Ten Questions to Build a Villain, Give Your City a Turn, Make Players Care About Your World, Underground Environmental Effects, Unlabelled Potions, Dark Ritual Ingredients, Build a Hidden Cave and the Safe House Builder, Underdark Encounters, What Folk Say About Adventurers, Running Speak with Animals, the Terrain Cheat Sheet, Looks Like the Villain… but Isn&rsquo;t and Dungeon Smells</b> are adapted and condensed
 from posts by <b>@dnd_elementalawakening</b> on Instagram. Follow them for the full originals and much more.<br>
-<b>Name syllable tables</b> are original to this almanac; the <b>house rules</b> are the DM&rsquo;s own.<br>
+<b>Name syllable tables</b> are original to this almanac; the <b>house rules</b> are the DM&rsquo;s own. The <b>d100 Wild Magic Surge</b> table is condensed from an expanded version by <b>u/assiusgodofbooty</b> on r/UnearthedArcana, built on the official table.<br>
 Rules references follow the 2024 <i>Player's Handbook</i>. Set in Alegreya &amp; Alegreya Sans (SIL Open Font License).<br>
 <i>A free tool for fellow Dungeon Masters. Please don't sell it.</i></div>''', "", "Index & Credits")
 
@@ -166,9 +169,10 @@ src = "".join([
   chapter("city", "Your party enters a city. Now what? Roll when the streets need to feel alive, or when the players are between leads.", city_blocks),
   chapter("dungeon", "Design prompts for delves worth exploring, caves that fight back, and strange things to find among the dead.", dungeon_blocks),
   chapter("camp", "The party closes its eyes. Something is waiting for them.", camp_blocks),
+  chapter("travel", "The road between adventures: how the land fights back, and who you meet on it.", S6.terrain(h2) + S6.travel_villains(h2)),
   chapter("realm", "Kingdoms, councils and thrones: who holds power, and who is quietly waiting to take it.", S3.world(h2) + S2.realm(h2)),
   chapter("villain", "Antagonists with teeth, and offers too good to refuse.", S3.villain_questions(h2) + S2.villains(h2)),
-  chapter("magic", "Strange brews and terrible recipes.", S4.magic(h2)),
+  chapter("magic", "Talking beasts, surging magic, strange brews and terrible recipes.", S6.animals(h2) + S6.wild_magic(h2) + S4.magic(h2)),
   index_page, credits_page,
 ])
 
