@@ -6,7 +6,7 @@ Five reference panels for the back of a DM screen made from 6 × 8 in canvas boa
 |---|---|
 | I | Calendar of Harptos: year wheel, months, festivals, Selûne's phases, a write-in "today" box |
 | II | All 15 conditions (2024 wording, condensed) |
-| III | Special senses, light & obscurement, cover, concentration, death & dying, rules of thumb, resting |
+| III | Special senses, light & obscurement, cover, concentration, abilities & skills, rules of thumb, resting |
 | IV | The turn, the 12 actions, unarmed strike/grapple/shove, DCs, improvised damage, travel pace, hazards |
 | V | Bonus: coinage, prices, services, spellcasting for hire, d12 names & taverns, d8 NPC quirks |
 

@@ -33,7 +33,7 @@ def crops():
     return "".join(out)
 
 NUMERALS=["I","II","III","IV","V"]
-TITLES=["Calendar","Conditions","Senses & Survival","Actions & Adjudication","Tavern & Trade (bonus)"]
+TITLES=["Calendar","Conditions","Senses & Skills","Actions & Adjudication","Tavern & Trade (bonus)"]
 pages=[]
 for n,f in enumerate(sorted((HERE/"pages").glob("*.html"))):
     body=f.read_text()

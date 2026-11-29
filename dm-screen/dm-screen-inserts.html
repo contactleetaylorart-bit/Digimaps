@@ -119,6 +119,7 @@ td.c, th.c{ text-align:center; } td.r, th.r{ text-align:right; }
 .writein2{ margin-top:6pt; font-family:'Alegreya SC',serif; font-weight:700; color:var(--red); }
 .writein2 .line{ display:block; border-bottom:0.8pt solid var(--red); height:15pt; }
 .writein2 .dr{ display:flex; align-items:flex-end; gap:4pt; } .writein2 .dr .line{ flex:1; }
+.skills td:first-child{ color:var(--red); width:24pt; }
 </style>
 </head>
 <body>
@@ -250,8 +251,8 @@ td.c, th.c{ text-align:center; } td.r, th.r{ text-align:right; }
 </div></div><div class="crop" style="left:calc(calc((210mm - 6in)/2) - .15pt);top:calc(calc((297mm - 8in)/2) - 11mm);width:.3pt;height:7mm"></div><div class="crop" style="left:calc(calc((210mm - 6in)/2) - .15pt);top:calc(calc((297mm + 8in)/2) + 4mm);width:.3pt;height:7mm"></div><div class="crop" style="left:calc(calc((210mm + 6in)/2) - .15pt);top:calc(calc((297mm - 8in)/2) - 11mm);width:.3pt;height:7mm"></div><div class="crop" style="left:calc(calc((210mm + 6in)/2) - .15pt);top:calc(calc((297mm + 8in)/2) + 4mm);width:.3pt;height:7mm"></div><div class="crop" style="top:calc(calc((297mm - 8in)/2) - .15pt);left:calc(calc((210mm - 6in)/2) - 11mm);height:.3pt;width:7mm"></div><div class="crop" style="top:calc(calc((297mm - 8in)/2) - .15pt);left:calc(calc((210mm + 6in)/2) + 4mm);height:.3pt;width:7mm"></div><div class="crop" style="top:calc(calc((297mm + 8in)/2) - .15pt);left:calc(calc((210mm - 6in)/2) - 11mm);height:.3pt;width:7mm"></div><div class="crop" style="top:calc(calc((297mm + 8in)/2) - .15pt);left:calc(calc((210mm + 6in)/2) + 4mm);height:.3pt;width:7mm"></div>
 <div class="cropinfo">Panel II · Conditions — trim to marks (6 × 8 in). Print at 100% / “Actual size”, backgrounds on.</div></section>
 <section class="sheet"><div class="bleed"></div><div class="art"><div class="frame"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg>
-<div class="content"><h1>Senses, Sight &amp; Survival</h1>
-<div class="sub">What creatures perceive, what hides them, and what keeps them breathing</div>
+<div class="content"><h1>Senses, Sight &amp; Skills</h1>
+<div class="sub">What creatures perceive, what hides them, and which ability rules each skill</div>
 <div class="rule"></div>
 <div class="cols"><div class="col">
 <h2>Special Senses</h2>
@@ -288,14 +289,15 @@ td.c, th.c{ text-align:center; } td.r, th.r{ text-align:right; }
 </div><div class="col"><h2>Concentration</h2>
 <p>Ends early if the caster casts another Concentration spell, is Incapacitated, or dies. <b>On taking damage:</b> Con save, DC 10 or half the damage (round down), whichever is higher, to a max of DC 30.</p>
 
-<h2>Death &amp; Dying</h2>
-<div class="term ri"><ul>
-<li>At 0 HP: Unconscious. Each turn roll a <b>death save</b>: d20, 10+ succeeds.</li>
-<li><b>3 successes</b> = Stable; <b>3 failures</b> = dead.</li>
-<li><b>Nat 20:</b> regain 1 HP. <b>Nat 1:</b> two failures.</li>
-<li>Damage at 0 HP = 1 failure (a Critical Hit = 2).</li>
-<li><b>Instant death</b> if damage left over after dropping to 0 equals or exceeds HP maximum.</li>
-<li><b>Stabilize:</b> Help action + DC 10 Wis (Medicine). Stable creatures regain 1 HP after 1d4 hours.</li></ul></div>
+<h2>Abilities &amp; Skills</h2>
+<table class="tight skills"><tbody>
+<tr><td><b>Str</b></td><td>Athletics</td></tr>
+<tr><td><b>Dex</b></td><td>Acrobatics, Sleight of Hand, Stealth</td></tr>
+<tr><td><b>Con</b></td><td><i>No skills: endurance, Concentration, holding breath</i></td></tr>
+<tr><td><b>Int</b></td><td>Arcana, History, Investigation, Nature, Religion</td></tr>
+<tr><td><b>Wis</b></td><td>Animal Handling, Insight, Medicine, Perception, Survival</td></tr>
+<tr><td><b>Cha</b></td><td>Deception, Intimidation, Performance, Persuasion</td></tr>
+</tbody></table>
 
 <div class="box"><h3>Rules of Thumb</h3>
 <b>D20 Test:</b> any attack roll, ability check or saving throw.<br>
@@ -310,7 +312,7 @@ td.c, th.c{ text-align:center; } td.r, th.r{ text-align:right; }
 
 </div></div>
 </div></div><div class="crop" style="left:calc(calc((210mm - 6in)/2) - .15pt);top:calc(calc((297mm - 8in)/2) - 11mm);width:.3pt;height:7mm"></div><div class="crop" style="left:calc(calc((210mm - 6in)/2) - .15pt);top:calc(calc((297mm + 8in)/2) + 4mm);width:.3pt;height:7mm"></div><div class="crop" style="left:calc(calc((210mm + 6in)/2) - .15pt);top:calc(calc((297mm - 8in)/2) - 11mm);width:.3pt;height:7mm"></div><div class="crop" style="left:calc(calc((210mm + 6in)/2) - .15pt);top:calc(calc((297mm + 8in)/2) + 4mm);width:.3pt;height:7mm"></div><div class="crop" style="top:calc(calc((297mm - 8in)/2) - .15pt);left:calc(calc((210mm - 6in)/2) - 11mm);height:.3pt;width:7mm"></div><div class="crop" style="top:calc(calc((297mm - 8in)/2) - .15pt);left:calc(calc((210mm + 6in)/2) + 4mm);height:.3pt;width:7mm"></div><div class="crop" style="top:calc(calc((297mm + 8in)/2) - .15pt);left:calc(calc((210mm - 6in)/2) - 11mm);height:.3pt;width:7mm"></div><div class="crop" style="top:calc(calc((297mm + 8in)/2) - .15pt);left:calc(calc((210mm + 6in)/2) + 4mm);height:.3pt;width:7mm"></div>
-<div class="cropinfo">Panel III · Senses & Survival — trim to marks (6 × 8 in). Print at 100% / “Actual size”, backgrounds on.</div></section>
+<div class="cropinfo">Panel III · Senses & Skills — trim to marks (6 × 8 in). Print at 100% / “Actual size”, backgrounds on.</div></section>
 <section class="sheet"><div class="bleed"></div><div class="art"><div class="frame"></div><svg class="corner tl" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg><svg class="corner tr" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg><svg class="corner bl" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg><svg class="corner br" viewBox="0 0 40 40"><path d="M3,37 L3,3 L37,3" fill="none" stroke="#58180d" stroke-width="2.2"/><path d="M8,30 Q8,8 30,8" fill="none" stroke="#9c7a3c" stroke-width="1"/><rect x="0" y="0" width="9" height="9" transform="translate(3,3) rotate(45) translate(-4.5,-4.5)" fill="#c9ad6a" stroke="#58180d" stroke-width="1.2"/></svg>
 <div class="content"><h1>Actions &amp; Adjudication</h1>
 <div class="sub">The turn, the twelve actions, and numbers for when you need to make a call</div>

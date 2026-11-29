@@ -1,0 +1,127 @@
+:root{
+  --ink:#2a1c10; --red:#58180d; --red2:#7a200d; --gold:#c9ad6a; --gold2:#9c7a3c;
+  --parch:#f2e7cb; --stripe:#e6d7ac; --box:#e7dcc0; --muted:#5a4630;
+  --pageW:210mm; --pageH:297mm;
+}
+@page{ size:A4; margin:0; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; background:#8a7a64; }
+body{ font-family:'Alegreya',serif; color:var(--ink); font-size:10.5pt; line-height:1.2;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media screen{ .page{ margin:10mm auto; box-shadow:0 2mm 8mm rgba(0,0,0,.35); } }
+@media print{ html,body{ background:none; } }
+
+#src{ position:absolute; left:-9999px; top:0; width:80mm; }
+
+/* ---------- page shell ---------- */
+.page{ width:var(--pageW); height:var(--pageH); position:relative; overflow:hidden; break-after:page;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(255,250,235,.6), transparent 50%),
+    radial-gradient(ellipse at 85% 90%, rgba(190,160,100,.2), transparent 55%),
+    radial-gradient(ellipse at 75% 25%, rgba(200,170,110,.12), transparent 45%),
+    var(--parch); }
+.page:last-child{ break-after:auto; }
+.frame{ position:absolute; inset:7mm; border:1.6pt solid var(--red); pointer-events:none; }
+.frame::after{ content:""; position:absolute; inset:2.5pt; border:.7pt solid var(--gold2); }
+.corner{ position:absolute; width:13mm; height:13mm; }
+.corner.tl{ top:4mm; left:4mm; } .corner.tr{ top:4mm; right:4mm; transform:scaleX(-1); }
+.corner.bl{ bottom:4mm; left:4mm; transform:scaleY(-1);} .corner.br{ bottom:4mm; right:4mm; transform:scale(-1,-1);}
+.tab{ position:absolute; right:0; width:9mm; height:33mm; border-radius:2.5mm 0 0 2.5mm; color:#fbf3dc;
+      display:flex; align-items:center; justify-content:center; box-shadow:-.6mm .4mm 1.2mm rgba(0,0,0,.3); }
+.tab span{ transform:rotate(90deg); white-space:nowrap; font-family:'Alegreya SC',serif; font-weight:700; font-size:10.5pt; letter-spacing:.4pt; }
+.body{ position:absolute; top:15mm; bottom:19mm; left:16mm; right:18mm; display:flex; flex-direction:column; }
+.cols{ flex:1 1 0; min-height:0; display:flex; gap:7mm; }
+.col{ flex:1 1 0; min-width:0; overflow:hidden; }
+.cols.one .col{ flex:1 1 100%; }
+.foot{ position:absolute; bottom:10.5mm; left:16mm; right:18mm; display:flex; justify-content:space-between; align-items:center;
+       font-family:'Alegreya SC',serif; font-weight:700; color:var(--red); font-size:10pt; }
+.foot .pn{ font-size:11pt; } .foot .pn::before, .foot .pn::after{ content:" ◆ "; color:var(--gold2); font-size:8pt; }
+.foot .r{ min-width:30mm; text-align:right; }
+
+/* ---------- type ---------- */
+h1{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:26pt; line-height:1; margin:0 0 2pt; letter-spacing:.3pt; }
+.opener{ margin-bottom:5mm; }
+.opener .intro{ font-style:italic; color:var(--muted); font-size:11pt; margin:3pt 0 0; columns:2; column-gap:7mm; }
+.opener .bar{ height:3pt; margin:5pt 0 0; border-radius:2pt; }
+h2{ font-family:'Alegreya SC',serif; font-weight:700; color:var(--red); font-size:15pt; line-height:1.05;
+    margin:8pt 0 3pt; padding-bottom:1.5pt; border-bottom:1.3pt solid var(--gold); }
+.col > :first-child{ margin-top:0 !important; }
+h3{ font-family:'Alegreya SC',serif; font-weight:700; color:var(--red); font-size:12pt; margin:6pt 0 2pt; }
+p{ margin:0 0 4pt; }
+.credit{ font-style:italic; color:var(--muted); font-size:10pt; margin:-1pt 0 4pt; }
+.muted{ color:var(--muted); }
+b{ font-weight:700; }
+ul.rules{ margin:0 0 4pt; padding:0; list-style:none; }
+ul.rules li{ padding-left:9pt; text-indent:-9pt; margin:0 0 2.5pt; }
+ul.rules li::before{ content:"◆"; color:var(--red2); font-size:7pt; display:inline-block; width:9pt; text-indent:0; vertical-align:1pt; }
+
+/* sidebar box */
+.box{ background:var(--box); border-top:2pt solid var(--red); border-bottom:2pt solid var(--red);
+      padding:4pt 7pt; margin:4pt 0 6pt; box-shadow:0 1pt 2pt rgba(60,30,10,.25); }
+.box h3{ margin-top:0; }
+.box.todo{ background:transparent; border:1pt dashed var(--gold2); box-shadow:none; color:var(--muted); font-style:italic; }
+
+/* ---------- d100 rows ---------- */
+.tblhead{ display:flex; font-family:'Alegreya Sans SC',sans-serif; font-weight:700; color:var(--red); font-size:10.5pt;
+          border-bottom:.9pt solid var(--red); padding:1pt 3pt; margin-top:2pt; }
+.tblhead.cont{ margin-top:0; }
+.tblhead .n, .row .n{ width:12mm; flex:none; }
+.row{ display:flex; padding:2pt 3pt; font-size:10.5pt; line-height:1.18; }
+.row.odd{ background:var(--stripe); }
+.row .n{ font-family:'Alegreya Sans',sans-serif; font-weight:700; color:var(--red); }
+.row .t{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); }
+.row.short{ padding:1.3pt 3pt; }
+
+/* ---------- dungeon questions ---------- */
+.q{ display:flex; gap:6pt; margin:0 0 6pt; }
+.q .num{ font-family:'Alegreya SC',serif; font-weight:800; font-size:24pt; line-height:.9; color:var(--gold2); width:22pt; flex:none; text-align:right; }
+.q .qt{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:12pt; line-height:1.1; margin-bottom:1pt; }
+
+/* ---------- names ---------- */
+.howto{ display:flex; gap:7mm; }
+.howto > div{ flex:1; }
+table{ border-collapse:collapse; width:100%; font-family:'Alegreya Sans',sans-serif; font-size:10.5pt; }
+th{ font-family:'Alegreya Sans SC',sans-serif; font-weight:700; color:var(--red); text-align:left; padding:1.5pt 4pt; border-bottom:.9pt solid var(--red); }
+td{ padding:1.3pt 4pt; }
+tbody tr:nth-child(odd) td{ background:var(--stripe); }
+.nameTbl td:first-child, .nameTbl th:first-child{ width:11mm; text-align:center; color:var(--red); font-weight:700; }
+.nameTbl td.syl{ font-family:'Alegreya',serif; font-size:11pt; }
+.nameTbl th.sep, .nameTbl td.sep{ border-left:1.2pt solid var(--gold2); }
+.race{ margin-bottom:5mm; }
+.race .blurb{ font-style:italic; color:var(--muted); margin:0 0 3pt; }
+.race .ex{ font-size:10.5pt; margin-top:2pt; color:var(--muted); }
+.race .ex b{ color:var(--red); font-family:'Alegreya SC',serif; }
+.lenTbl td:first-child{ width:14mm; text-align:center; font-weight:700; color:var(--red); }
+
+/* ---------- house rules ---------- */
+.rule{ margin:0 0 5pt; }
+.rule .rh{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:11.5pt; }
+.raw{ font-size:10pt; color:var(--muted); font-style:italic; }
+.promise{ text-align:center; font-style:italic; }
+
+/* ---------- cover ---------- */
+.cover .inner{ position:absolute; inset:24mm 22mm; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.cover .kicker{ font-family:'Alegreya SC',serif; font-weight:700; color:var(--gold2); letter-spacing:3pt; font-size:12pt; margin-top:14mm; }
+.cover .title{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:46pt; line-height:.95; margin:6mm 0 4mm; }
+.cover .sub{ font-style:italic; font-size:14pt; color:var(--muted); max-width:130mm; }
+.cover .d20{ margin:16mm 0 10mm; }
+.cover .orn{ width:110mm; height:6pt; background:linear-gradient(90deg,transparent,var(--gold2) 15%,var(--gold2) 85%,transparent) center/100% 1.3pt no-repeat; position:relative; }
+.cover .orn::after{ content:"◆"; position:absolute; left:50%; top:50%; transform:translate(-50%,-55%); color:var(--red); background:var(--parch); padding:0 4pt; font-size:10pt; }
+.cover .bottom{ margin-top:auto; font-size:11pt; color:var(--muted); }
+.cover .bottom b{ font-family:'Alegreya SC',serif; color:var(--red); }
+
+/* ---------- contents & index ---------- */
+.toc{ font-size:12pt; }
+.toc .ch{ display:flex; align-items:center; gap:6pt; margin:9pt 0 2pt; font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:15pt; }
+.toc .sw{ width:9pt; height:15pt; border-radius:1.5pt; flex:none; }
+.toc .ln{ display:flex; align-items:baseline; gap:4pt; margin:2pt 0 2pt 15pt; }
+.toc .ln .dots, .idx .dots{ flex:1; border-bottom:1pt dotted var(--gold2); transform:translateY(-3pt); }
+.toc .ch .dots{ flex:1; border-bottom:1pt dotted var(--gold2); transform:translateY(-4pt); }
+.toc .pg, .idx .pg{ font-family:'Alegreya Sans',sans-serif; font-weight:700; color:var(--red); }
+.idx{ display:flex; align-items:baseline; gap:4pt; margin:0 0 2.5pt; }
+.idx-letter{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:13pt; margin:5pt 0 1pt; border-bottom:1pt solid var(--gold); }
+
+.tier{ font-family:'Alegreya',serif; font-style:italic; font-weight:700; color:#fbf3dc; background:var(--red); padding:1.5pt 4pt; margin:4pt 0 1pt; font-size:10.5pt; }
+.tagline{ margin-top:-1pt; color:var(--muted); }
+.red{ color:var(--red); }
+table.d4{ margin:2pt 0 6pt; } table.d4 td:first-child, table.d4 th:first-child{ width:9mm; text-align:center; color:var(--red); font-weight:700; }
