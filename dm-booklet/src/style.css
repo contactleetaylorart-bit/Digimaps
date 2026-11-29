@@ -8,18 +8,13 @@
 html,body{ margin:0; padding:0; background:#8a7a64; }
 body{ font-family:'Alegreya',serif; color:var(--ink); font-size:10.5pt; line-height:1.2;
       -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-@media screen{ .page{ margin:10mm auto; box-shadow:0 2mm 8mm rgba(0,0,0,.35); } }
+@media screen{ .page{ margin:10mm auto;  } }
 @media print{ html,body{ background:none; } }
 
 #src{ position:absolute; left:-9999px; top:0; width:80mm; }
 
 /* ---------- page shell ---------- */
-.page{ width:var(--pageW); height:var(--pageH); position:relative; overflow:hidden; break-after:page;
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(255,250,235,.6), transparent 50%),
-    radial-gradient(ellipse at 85% 90%, rgba(190,160,100,.2), transparent 55%),
-    radial-gradient(ellipse at 75% 25%, rgba(200,170,110,.12), transparent 45%),
-    var(--parch); }
+.page{ width:var(--pageW); height:var(--pageH); position:relative; overflow:hidden; break-after:page; background:var(--parch); }
 .page:last-child{ break-after:auto; }
 .frame{ position:absolute; inset:7mm; border:1.6pt solid var(--red); pointer-events:none; }
 .frame::after{ content:""; position:absolute; inset:2.5pt; border:.7pt solid var(--gold2); }
@@ -27,7 +22,7 @@ body{ font-family:'Alegreya',serif; color:var(--ink); font-size:10.5pt; line-hei
 .corner.tl{ top:4mm; left:4mm; } .corner.tr{ top:4mm; right:4mm; transform:scaleX(-1); }
 .corner.bl{ bottom:4mm; left:4mm; transform:scaleY(-1);} .corner.br{ bottom:4mm; right:4mm; transform:scale(-1,-1);}
 .tab{ position:absolute; right:0; width:9mm; height:26mm; border-radius:2.5mm 0 0 2.5mm; color:#fbf3dc;
-      display:flex; align-items:center; justify-content:center; box-shadow:-.6mm .4mm 1.2mm rgba(0,0,0,.3); }
+      display:flex; align-items:center; justify-content:center;  }
 .tab span{ transform:rotate(90deg); white-space:nowrap; font-family:'Alegreya SC',serif; font-weight:700; font-size:10pt; letter-spacing:.4pt; }
 .body{ position:absolute; top:15mm; bottom:19mm; left:16mm; right:18mm; display:flex; flex-direction:column; }
 .cols{ flex:1 1 0; min-height:0; display:flex; gap:7mm; }
@@ -57,7 +52,7 @@ ul.rules li::before{ content:"◆"; color:var(--red2); font-size:7pt; display:in
 
 /* sidebar box */
 .box{ background:var(--box); border-top:2pt solid var(--red); border-bottom:2pt solid var(--red);
-      padding:4pt 7pt; margin:4pt 0 6pt; box-shadow:0 1pt 2pt rgba(60,30,10,.25); }
+      padding:4pt 7pt; margin:4pt 0 6pt;  }
 .box h3{ margin-top:0; }
 .box.todo{ background:transparent; border:1pt dashed var(--gold2); box-shadow:none; color:var(--muted); font-style:italic; }
 
@@ -105,7 +100,7 @@ tbody tr:nth-child(odd) td{ background:var(--stripe); }
 .cover .title{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-size:46pt; line-height:.95; margin:6mm 0 4mm; }
 .cover .sub{ font-style:italic; font-size:14pt; color:var(--muted); max-width:130mm; }
 .cover .d20{ margin:16mm 0 10mm; }
-.cover .orn{ width:110mm; height:6pt; background:linear-gradient(90deg,transparent,var(--gold2) 15%,var(--gold2) 85%,transparent) center/100% 1.3pt no-repeat; position:relative; }
+.cover .orn{ width:110mm; height:6pt; background:linear-gradient(var(--gold2),var(--gold2)) center/100% 1.2pt no-repeat; position:relative; }
 .cover .orn::after{ content:"◆"; position:absolute; left:50%; top:50%; transform:translate(-50%,-55%); color:var(--red); background:var(--parch); padding:0 4pt; font-size:10pt; }
 .cover .bottom{ margin-top:auto; font-size:11pt; color:var(--muted); }
 .cover .bottom b{ font-family:'Alegreya SC',serif; color:var(--red); }
@@ -135,21 +130,6 @@ table.d4{ margin:2pt 0 6pt; } table.d4 td:first-child, table.d4 th:first-child{ 
 .toc{ font-size:10.5pt; line-height:1.12; } .toc .ch{ margin:3.5pt 0 0; font-size:13pt; } .toc .ln{ margin:0.5pt 0 0.5pt 15pt; }
 .idx{ font-size:10pt; margin:0 0 0.6pt; } .idx-letter{ font-size:12pt; margin:3pt 0 1pt; }
 
-/* ---------- interior pages: paler, neutral cream for legibility; cover keeps the rich parchment ---------- */
-.page:not(.cover){
-  --parch:#faf6ec; --stripe:#efe8d6; --box:#f1ead9;
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(255,255,250,.7), transparent 50%),
-    radial-gradient(ellipse at 85% 90%, rgba(200,185,150,.10), transparent 55%),
-    var(--parch);
-}
-.page:not(.cover) .row.odd, .page:not(.cover) tbody tr:nth-child(odd) td{ background:var(--stripe); }
-.page:not(.cover){ --ink:#1f150b; }
-.page:not(.cover) body, .page:not(.cover){ color:#1f150b; }
-.page.cover{
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(255,245,220,.55), transparent 60%),
-    radial-gradient(ellipse at 85% 90%, rgba(160,110,60,.28), transparent 55%),
-    radial-gradient(ellipse at 10% 15%, rgba(170,120,70,.2), transparent 50%),
-    #ead9b0;
-}
+/* ---------- interior pages: flat pale cream (no gradients: phone PDF viewers render them pink) ---------- */
+.page:not(.cover){ --parch:#faf6ec; --stripe:#efe8d6; --box:#f1ead9; --ink:#1f150b; background:#faf6ec; color:#1f150b; }
+.page.cover{ --parch:#ead9b0; background:#ead9b0 url(cover-bg.jpg) center/cover no-repeat; }

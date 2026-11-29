@@ -20,11 +20,7 @@ body{ font-family:'Alegreya',serif; color:var(--ink); font-size:10pt; line-heigh
 .sheet:last-child{ page-break-after:auto; break-after:auto; }
 .bleed{ position:absolute; width:calc(6in + 6mm); height:calc(8in + 6mm);
         left:calc((210mm - 6in)/2 - 3mm); top:calc((297mm - 8in)/2 - 3mm);
-        background:
-          radial-gradient(ellipse at 20% 15%, rgba(255,250,235,.55), transparent 55%),
-          radial-gradient(ellipse at 85% 80%, rgba(190,160,100,.18), transparent 60%),
-          radial-gradient(ellipse at 70% 20%, rgba(200,170,110,.12), transparent 45%),
-          var(--parch); }
+        background:var(--parch); }
 .art{ position:absolute; width:6in; height:8in;
       left:calc((210mm - 6in)/2); top:calc((297mm - 8in)/2); }
 .frame{ position:absolute; inset:0.11in; border:1.6pt solid var(--red); }
@@ -42,7 +38,7 @@ h1{ font-family:'Alegreya SC',serif; font-weight:800; color:var(--red); font-siz
     text-align:center; letter-spacing:.3pt; }
 .sub{ text-align:center; font-style:italic; color:var(--red); font-size:10.5pt; margin:2pt 0 4pt; }
 .rule{ height:7pt; margin:1pt 0 5pt; background:
-  linear-gradient(90deg, transparent, var(--gold2) 12%, var(--gold2) 88%, transparent) center/100% 1.2pt no-repeat; position:relative;}
+  linear-gradient(var(--gold2),var(--gold2)) center/100% 1.2pt no-repeat; position:relative;}
 .rule::after{ content:"◆"; position:absolute; left:50%; top:50%; transform:translate(-50%,-52%); color:var(--red);
   font-size:8pt; background:var(--parch); padding:0 3pt; line-height:1; }
 h2{ font-family:'Alegreya SC',serif; font-weight:700; color:var(--red); font-size:13.5pt; line-height:1.05;
@@ -83,7 +79,7 @@ td.c, th.c{ text-align:center; } td.r, th.r{ text-align:right; }
 /* sidebar box */
 .box{ background:var(--box); border-top:2pt solid var(--red); border-bottom:2pt solid var(--red);
       padding:3pt 6pt 3pt; margin:3pt 0 4pt; break-inside:avoid; position:relative;
-      box-shadow: 0 1pt 2pt rgba(60,30,10,.25); }
+       }
 .box h3{ margin-top:0; }
 .sans{ font-family:'Alegreya Sans',sans-serif; }
 
