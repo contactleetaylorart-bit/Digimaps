@@ -80,7 +80,7 @@ Change it, combine two, or ignore it if the table is already having fun.</div><d
 
 toc_lines = []
 SECTIONS = {
- "table":   [("House Rules & Table Guidelines", "sec:house")],
+ "table":   [("House Rules & Table Guidelines", "sec:house"), ("Party Unity", "sec:unity")],
  "names":   [("Building a Name", "sec:howto"), ("Dwarven Names", "sec:Dwarven"), ("Elven Names", "sec:Elven"),
              ("Human Names", "sec:Human"), ("Draconic Names", "sec:Draconic"), ("What Folk Say About Adventurers", "sec:rumours")],
  "city":    [("d100 Random City Encounters", "sec:city"), ("Give Your City a Turn", "sec:crisis"), ("The Safe House Builder", "sec:safe"), ("City Generator: Conflict & Power", "sec:citygen"), ("Settlement Reputation", "sec:rep"), ("d100 Curio & Oddities Shop", "sec:curio"), ("d20 Inns Worth Remembering", "sec:inns")],

@@ -19,6 +19,11 @@ def blocks(h2):
           "happens to their major plot items and arcs.", index="Player agency"),
      rule("Your moment", "Every character may monologue in scenes that matter to them and their backstory. Monologuing constantly, "
           "or cutting into someone else's scene before it has had 5 minutes, won't be tolerated.", index="Monologues; Spotlight"),
+     rule("Read it out for the class", "Nobody is expected to know everything, not even the DM. If something is unclear, read it "
+          "from the sheet or the book. There's no shame in that. The only thing worth shaming is treating others as if they "
+          "should know everything already.", index="Rules lookups; Read it out"),
+     rule("Nice things", "At the end of every session we go around the table and say something we liked about each person's "
+          "play that session, avoiding repeats as much as we can.", index="Nice things; Session wrap-up"),
      rule("The breather", "Once per session, any player can call a <b>10-minute breather</b>: a real-life intermission for "
           "the bathroom, refreshments or a stretch.", index="Breaks"),
      rule("Don't interrupt the DM", "Talk over the DM and I roll <b>d100 on the Wild Magic Surge table</b>. Some unfortunate, "
@@ -55,4 +60,9 @@ def blocks(h2):
           "the world, they exist.", index="I know a guy; Stuck players"),
      rule("Epiphany", "Once per session, ask to roll a <b>d20 for epiphany</b>. The DM then gives you a piece of divine "
           "information.", index="Epiphany; Stuck players"),
+     '<div class="box kwn" data-anchor="sec:unity" data-index="Party unity"><h3>For the DM: Party Unity</h3>'
+     'There are many ways to get a group of adventurers moving together: an <b>inciting incident</b>, a <b>moral code</b>, '
+     'a <b>villain</b>, a <b>backstory</b> or <b>shared memory</b>, <b>forced proximity</b>, a <b>competition</b>, a '
+     '<b>collaborative puzzle</b>, a <b>mentor or handler</b>, a <b>contract</b>, and more. Notice when your party is '
+     'missing a shared goal, and give them a reason to work together.</div>',
     ]
